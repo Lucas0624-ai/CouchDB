@@ -1,12 +1,9 @@
-### A.1 建库 campo
 PUT http://localhost:5984/campo
 Authorization: Basic YWRtaW46cGFzc3dvcmQ=
 
-### A.2 读 inc-001（记下返回的 _rev，下一步要用）
 GET http://localhost:5984/campo/inc-001
 Authorization: Basic YWRtaW46cGFzc3dvcmQ=
 
-### A.3 带 _rev 更新 aula → N-12（成功 201；把下面 _rev 换成 A.2 读到的值）
 PUT http://localhost:5984/campo/inc-001
 Authorization: Basic YWRtaW46cGFzc3dvcmQ=
 Content-Type: application/json
@@ -20,7 +17,6 @@ Content-Type: application/json
   "aula": "N-12"
 }
 
-### A.4 用旧 _rev 再改（失败 409 —— 幻灯片 4 的核心证据）
 PUT http://localhost:5984/campo/inc-001
 Authorization: Basic YWRtaW46cGFzc3dvcmQ=
 Content-Type: application/json
@@ -34,11 +30,9 @@ Content-Type: application/json
   "aula": "N-99"
 }
 
-### A.5 重新读取，确认 N-12 生效
 GET http://localhost:5984/campo/inc-001
 Authorization: Basic YWRtaW46cGFzc3dvcmQ=
 
-### A.6 恢复初始数据：用 _bulk_docs 重建 4 条
 POST http://localhost:5984/campo/_bulk_docs
 Authorization: Basic YWRtaW46cGFzc3dvcmQ=
 Content-Type: application/json
@@ -52,10 +46,3 @@ Content-Type: application/json
   ]
 }
 
-# ---------------------------------------------------------------
-# 说明：
-# - Authorization 是 admin:password 的 base64。若你设了别的密码，
-#   在 Git Bash 里跑 `printf 'admin:TUPASS' | base64` 重新生成。
-# - .http 文件用 VS Code 的 REST Client 插件可直接点 "Send Request" 跑。
-# - 也可把每个请求改成 curl，例：
-#   curl -u admin:password http://localhost:5984/campo/inc-001
