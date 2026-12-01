@@ -1,0 +1,43 @@
+### B.1 建 Mango 索引 por-zona-estado（字段 zona, estado）
+POST http://localhost:5984/campo/_index
+Authorization: Basic YWRtaW46cGFzc3dvcmQ=
+Content-Type: application/json
+
+{
+  "index": {"fields": ["zona", "estado"]},
+  "ddoc": "por-zona-estado",
+  "name": "por-zona-estado",
+  "type": "json"
+}
+
+### B.2 查询：北区 + 开放（预期返回 inc-001 和 inc-002）
+POST http://localhost:5984/campo/_find
+Authorization: Basic YWRtaW46cGFzc3dvcmQ=
+Content-Type: application/json
+
+{
+  "selector": {"zona": "norte", "estado": "abierta"},
+  "fields": ["_id", "estado"]
+}
+
+### B.3 看 CouchDB 实际选了哪个索引（幻灯片 5 的证据）
+POST http://localhost:5984/campo/_explain
+Authorization: Basic YWRtaW46cGFzc3dvcmQ=
+Content-Type: application/json
+
+{
+  "selector": {"zona": "norte", "estado": "abierta"},
+  "fields": ["_id", "estado"]
+}
+
+### B.4 列出现有索引（可选，证明索引真的建成了）
+GET http://localhost:5984/campo/_index
+Authorization: Basic YWRtaW46cGFzc3dvcmQ=
+
+# ---------------------------------------------------------------
+# 讲稿要点（幻灯片 5）：
+# - selector 是筛选条件；fields 只取需要的字段，减少返回数据。
+# - 索引让查询走有序结构而不是逐条扫描；4 条文档只看不出速度差，
+#   所以只能说"用了索引"（用 _explain 证明），不能说"更快"。
+# - _explain 返回的 index.name 应为 por-zona-estado；若显示 _all_docs_index，
+#   说明索引没被选中，检查 selector 字段顺序是否与索引一致。
