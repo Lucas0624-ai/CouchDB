@@ -1,0 +1,32 @@
+{
+  "docs": [
+    {
+      "_id": "inc-001",
+      "titulo": "El proyector no enciende",
+      "zona": "norte",
+      "estado": "abierta",
+      "aula": "N-10"
+    },
+    {
+      "_id": "inc-002",
+      "titulo": "La puerta no cierra",
+      "zona": "norte",
+      "estado": "abierta",
+      "aula": "N-11"
+    },
+    {
+      "_id": "inc-003",
+      "titulo": "Falta de luz en el pasillo",
+      "zona": "sur",
+      "estado": "abierta",
+      "aula": "S-02"
+    },
+    {
+      "_id": "inc-004",
+      "titulo": "Aire acondicionado roto",
+      "zona": "norte",
+      "estado": "cerrada",
+      "aula": "N-05"
+    }
+  ]
+}
